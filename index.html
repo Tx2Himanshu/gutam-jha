@@ -1,0 +1,302 @@
+from pathlib import Path
+
+html = r'''<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#080d17" />
+  <meta name="description" content="Join Trade with Gautam Jhaa on Telegram for market updates, educational chart studies and risk-management lessons." />
+  <title>Trade with Gautam Jhaa | Join Telegram</title>
+  <style>
+    :root {
+      --bg: #080d17;
+      --panel: #101827;
+      --panel-2: #131f31;
+      --text: #f4f7fb;
+      --muted: #9aa9bd;
+      --green: #20d58a;
+      --green-dark: #12ad70;
+      --line: rgba(255,255,255,.09);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(23, 119, 92, .18), transparent 42%),
+        radial-gradient(ellipse at 100% 60%, rgba(24, 75, 130, .12), transparent 35%),
+        var(--bg);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    .page {
+      width: min(100% - 32px, 560px);
+      margin: 0 auto;
+      padding: 42px 0 28px;
+    }
+    .hero {
+      text-align: center;
+      padding: 24px 20px 28px;
+      border: 1px solid var(--line);
+      border-radius: 26px;
+      background: linear-gradient(180deg, rgba(19,31,49,.92), rgba(12,19,31,.88));
+      box-shadow: 0 24px 80px rgba(0,0,0,.28);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      width: 260px;
+      height: 180px;
+      top: -130px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(32,213,138,.18);
+      filter: blur(55px);
+      pointer-events: none;
+    }
+    .avatar {
+      width: 112px;
+      height: 112px;
+      margin: 0 auto 20px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      position: relative;
+      border: 3px solid rgba(32,213,138,.8);
+      background: linear-gradient(145deg, #1c755b, #102c39 55%, #17243b);
+      box-shadow: 0 0 0 7px rgba(32,213,138,.08), 0 12px 36px rgba(0,0,0,.35);
+      font-size: 34px;
+      font-weight: 850;
+      letter-spacing: -2px;
+      color: #eafff5;
+    }
+    .verified {
+      position: absolute;
+      right: -2px;
+      bottom: 2px;
+      width: 27px;
+      height: 27px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      color: #062318;
+      background: var(--green);
+      border: 3px solid #111c2b;
+      font-size: 14px;
+      font-weight: 900;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(25px, 6vw, 34px);
+      line-height: 1.15;
+      font-weight: 850;
+      letter-spacing: -.9px;
+    }
+    .subtitle {
+      margin: 13px auto 22px;
+      max-width: 390px;
+      color: #b4c1d2;
+      font-size: 15px;
+      line-height: 1.65;
+    }
+    .cta {
+      min-height: 56px;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 11px;
+      border-radius: 13px;
+      color: #041b12;
+      background: linear-gradient(135deg, #37e69c, #18c982);
+      font-size: 16px;
+      font-weight: 800;
+      box-shadow: 0 10px 30px rgba(32,213,138,.2);
+      transition: transform .2s ease, filter .2s ease, box-shadow .2s ease;
+    }
+    .cta:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.06);
+      box-shadow: 0 14px 36px rgba(32,213,138,.28);
+    }
+    .telegram-icon { width: 21px; height: 21px; fill: currentColor; }
+    .trust {
+      margin: 15px 0 0;
+      color: #9eafc2;
+      font-size: 12px;
+      letter-spacing: .15px;
+    }
+    .notice {
+      margin: 13px auto 0;
+      max-width: 410px;
+      color: #73849a;
+      font-size: 10px;
+      line-height: 1.5;
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 16px 0 28px;
+    }
+    .stat {
+      min-height: 91px;
+      padding: 18px 8px 14px;
+      text-align: center;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: rgba(16,24,39,.78);
+    }
+    .stat strong {
+      display: block;
+      color: #f5f8fc;
+      font-size: 19px;
+      font-weight: 850;
+      letter-spacing: -.4px;
+    }
+    .stat span {
+      display: block;
+      margin-top: 7px;
+      color: var(--muted);
+      font-size: 11px;
+    }
+    .section-title {
+      margin: 0 0 15px;
+      text-align: center;
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: -.45px;
+    }
+    .features {
+      display: grid;
+      gap: 10px;
+    }
+    .feature {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      background: rgba(16,24,39,.76);
+    }
+    .feature-icon {
+      flex: 0 0 39px;
+      width: 39px;
+      height: 39px;
+      display: grid;
+      place-items: center;
+      border-radius: 11px;
+      color: #62edb1;
+      background: rgba(32,213,138,.11);
+      font-size: 18px;
+    }
+    .feature h3 {
+      margin: 1px 0 5px;
+      font-size: 14px;
+      font-weight: 750;
+    }
+    .feature p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.55;
+    }
+    .bottom-cta { margin-top: 20px; }
+    footer {
+      padding: 24px 8px 0;
+      text-align: center;
+      color: #718096;
+      font-size: 10px;
+      line-height: 1.7;
+    }
+    footer .brand {
+      margin-bottom: 8px;
+      color: #b8c5d5;
+      font-size: 12px;
+      font-weight: 750;
+    }
+    @media (max-width: 420px) {
+      .page { width: min(100% - 22px, 560px); padding-top: 18px; }
+      .hero { padding: 22px 15px 23px; border-radius: 21px; }
+      .avatar { width: 100px; height: 100px; font-size: 30px; }
+      .stats { gap: 7px; }
+      .stat { min-height: 83px; padding-top: 15px; }
+      .stat strong { font-size: 17px; }
+      .stat span { font-size: 10px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="hero" aria-labelledby="brand-title">
+      <div class="avatar" aria-label="Trade with Gautam Jhaa logo">
+        GJ
+        <span class="verified" aria-hidden="true">✓</span>
+      </div>
+      <h1 id="brand-title">Trade with Gautam Jhaa</h1>
+      <p class="subtitle">Get exclusive market updates, educational insights and community access.</p>
+
+      <a class="cta" href="https://t.me/+EcxLZwKyaIlkNDY1" target="_blank" rel="noopener noreferrer">
+        <svg class="telegram-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.7 4.4 18.5 20c-.2 1.1-.8 1.4-1.7.9l-4.8-3.6-2.3 2.2c-.3.3-.5.5-1 .5l.4-4.9 8.9-8c.4-.4-.1-.6-.6-.2L6.4 14l-4.7-1.5c-1-.3-1-1 .2-1.5L20.2 3.8c.9-.3 1.7.2 1.5.6Z"/></svg>
+        Join Free on Telegram
+      </a>
+      <p class="trust">100% Free &nbsp;·&nbsp; No card required &nbsp;·&nbsp; Leave anytime</p>
+      <p class="notice">By continuing, you agree that you may receive community and promotional updates.</p>
+    </section>
+
+    <section class="stats" aria-label="Community highlights">
+      <div class="stat"><strong>Daily</strong><span>Market updates</span></div>
+      <div class="stat"><strong>Free</strong><span>Community access</span></div>
+      <div class="stat"><strong>Learn</strong><span>At your own pace</span></div>
+    </section>
+
+    <section aria-labelledby="inside-title">
+      <h2 class="section-title" id="inside-title">What you get inside</h2>
+      <div class="features">
+        <article class="feature">
+          <div class="feature-icon" aria-hidden="true">↗</div>
+          <div><h3>Daily market analysis</h3><p>Clear, jargon-free educational breakdowns and market observations.</p></div>
+        </article>
+        <article class="feature">
+          <div class="feature-icon" aria-hidden="true">▥</div>
+          <div><h3>Price-action studies</h3><p>Educational chart studies, important levels and trading concepts.</p></div>
+        </article>
+        <article class="feature">
+          <div class="feature-icon" aria-hidden="true">◇</div>
+          <div><h3>Risk-management lessons</h3><p>Learn about position sizing, discipline and protecting capital.</p></div>
+        </article>
+        <article class="feature">
+          <div class="feature-icon" aria-hidden="true">✦</div>
+          <div><h3>Beginner friendly</h3><p>Start with the basics, ask questions and learn at your own pace.</p></div>
+        </article>
+      </div>
+      <div class="bottom-cta">
+        <a class="cta" href="https://t.me/+EcxLZwKyaIlkNDY1" target="_blank" rel="noopener noreferrer">
+          <svg class="telegram-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.7 4.4 18.5 20c-.2 1.1-.8 1.4-1.7.9l-4.8-3.6-2.3 2.2c-.3.3-.5.5-1 .5l.4-4.9 8.9-8c.4-.4-.1-.6-.6-.2L6.4 14l-4.7-1.5c-1-.3-1-1 .2-1.5L20.2 3.8c.9-.3 1.7.2 1.5.6Z"/></svg>
+          Join Free on Telegram
+        </a>
+      </div>
+    </section>
+
+    <footer>
+      <div class="brand">Trade with Gautam Jhaa</div>
+      For educational purposes only. Trading and investing involve risk, including possible loss of capital. Past performance is not indicative of future results. This is not financial advice.
+    </footer>
+  </main>
+</body>
+</html>
+'''
+
+path = Path("/mnt/data/index.html")
+path.write_text(html, encoding="utf-8")
+print(f"Created {path} ({path.stat().st_size:,} bytes)")
